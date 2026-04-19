@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × HUMAN | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> HUMAN Product Marketing · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">With AI agent traffic surging 7,851% and the agentic internet reshaping cybersecurity buying, HUMAN needs to understand how security buyers perceive, evaluate, and choose bot management and fraud defense platforms — fast.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for HUMAN</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — AGENTICTRUST MESSAGING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>AgenticTrust Messaging & Positioning Test</h2>
+        <div class="study-tag">Product Messaging Validation · n=347 · 4 Positioning Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four positioning concepts for HUMAN's AgenticTrust product were evaluated with enterprise security and IT decision-makers. Each respondent engaged in adaptive dialogue probing initial comprehension, differentiation vs. Cloudflare Bot Management and Akamai Bot Manager, willingness to evaluate, and perceived fit within their existing security stack.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Comprehension</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Evaluation Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Replace Incumbent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,112</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Positioning Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Evaluation Intent Distribution</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Barriers to Evaluation (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Switching costs</span><div class="bar-track"><div class="bar-fill" style="width:51%;background:var(--mars-red);">51%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear ROI proof</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--coral);">43%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Vendor consolidation</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gold);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Integration complexity</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Brand unfamiliarity</span><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--violet);">22%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'Trust Layer for the AI Era' framing immediately clicked. We're getting bombarded with agentic traffic and nobody else is naming the problem this clearly."<div class="v-meta">— CISO, Mid-Market SaaS, Concept A</div></div>
+      <div class="verbatim">"I liked the positioning but I need to know how this sits alongside our Cloudflare WAF. If it's another pane of glass I have to manage, it's a non-starter."<div class="v-meta">— VP Engineering, E-Commerce, Concept B</div></div>
+      <div class="verbatim">"Concept C felt too technical. My CFO needs to approve this budget and they won't understand 'high-fidelity decisioning' — tell me how much fraud you stop in dollars."<div class="v-meta">— Director of Security, Financial Services, Concept C</div></div>
+      <div class="verbatim">"We just ripped out PerimeterX last year. The 'agentic commerce' angle is what would get me to look at HUMAN — that's the problem keeping me up at night right now."<div class="v-meta">— Head of Fraud, Retail, Concept A</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE PERCEPTION
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Landscape</h2>
+        <div class="study-tag">Cross-Platform Sentiment & Equity · n=489 · 8 Vendors Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Security buyers described their relationships with bot management and fraud defense vendors through spontaneous word association, competitive trade-off scenarios, and projective exercises. Vendors tracked include HUMAN, Cloudflare, Akamai, Imperva, DataDome, Kasada, Arkose Labs, and Shape Security (F5).</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+37</div><div class="lbl">HUMAN Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+52</div><div class="lbl">Cloudflare Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+31</div><div class="lbl">Akamai Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.8×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Perceptual Map — Bot Management & Fraud Defense</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Specialized / Best-of-Breed</div>
+          <div class="pm-label bottom">Platform / Bundled</div>
+          <div class="pm-label left">Legacy</div>
+          <div class="pm-label right">Innovative</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Vendor Attribute Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Brand Sentiment Trend — Quarterly (Indexed to Q1 2025 = 100)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"HUMAN is the company I trust most on actual detection accuracy. Cloudflare gives me convenience but HUMAN gives me confidence."<div class="v-meta">— Director of Security Ops, SaaS Platform</div></div>
+      <div class="verbatim">"Cloudflare is like the Swiss Army knife — good enough at everything, best at nothing. When I have a serious bot problem, I call a specialist like HUMAN."<div class="v-meta">— VP Infrastructure, Streaming Company</div></div>
+      <div class="verbatim">"Akamai feels like the vendor my predecessor chose. It works but the innovation stopped three years ago. Their bot detection is still rules-based at heart."<div class="v-meta">— CISO, Healthcare SaaS</div></div>
+      <div class="verbatim">"If HUMAN is the fraud expert, why aren't they easier to buy? Their product marketing doesn't match how good the actual product is. DataDome tells a simpler story."<div class="v-meta">— Security Architect, E-Commerce</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: SECURITY BUYING OCCASION MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Security Buying Trigger & Demand Space Mapping</h2>
+        <div class="study-tag">Purchase Trigger Discovery · n=412 · 1,184 Buying Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent bot management or fraud defense purchase decision in dialogue form. HUMAN's AI moderator probed on the triggering event, stakeholders involved, evaluation criteria, and alternatives considered — surfacing 11 distinct demand spaces, including 3 emergent triggers driven by the agentic AI explosion.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Agentic AI Triggers</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">$218M</div><div class="lbl">Est. Whitespace TAM</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,184</div><div class="lbl">Buying Moments Captured</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Buying Trigger Heatmap — Urgency × Buyer Role</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Demand Spaces by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🤖 "Agentic Traffic Governance"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">CISOs seeing 40–60% of traffic now from AI agents with no policy framework. Need state is classification + governance, not just blocking. Currently no vendor owns this narrative. <strong>Est. $95M opportunity — HUMAN's AgenticTrust is the only positioned solution.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">🔍 "Post-Breach Bot Forensics"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">After credential stuffing or ATO incidents, security teams scramble for visibility into bot traffic patterns. 68% said their current vendor couldn't provide forensic-grade analysis. <strong>Est. $72M incremental.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">📊 "PCI DSS 4.0 Compliance Panic"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Client-side security requirements in PCI DSS 4.0 (Req. 6.4.3 & 11.6.1) creating urgent demand. Compliance teams buying before security teams evaluate. HUMAN's Client-Side Defense has a first-mover window. <strong>Est. $51M opportunity.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We didn't go looking for a bot management vendor. We got hit with a credential stuffing attack that cost us $2.3M in chargebacks and our CEO said 'fix this by Friday.' That's how the budget appeared."<div class="v-meta">— Head of Fraud, Online Retailer, Incident-Triggered</div></div>
+      <div class="verbatim">"Our auditor flagged PCI DSS 4.0 client-side requirements and suddenly I had 90 days to find a solution. I didn't have time to run a proper RFP — I needed someone who could deploy fast and prove compliance."<div class="v-meta">— VP Compliance, Payment Processor, Compliance-Driven</div></div>
+      <div class="verbatim">"The agentic AI thing snuck up on us. Last quarter, 47% of our API traffic was from AI agents — not bots, agents. We don't even know which ones to allow. Nobody talks about this problem yet."<div class="v-meta">— CTO, SaaS Platform, Agentic Trigger</div></div>
+      <div class="verbatim">"We evaluate bot management every 18 months at contract renewal. The trigger isn't a crisis — it's a calendar event. Whoever lands in front of us at the right time wins."<div class="v-meta">— Director of Security, Financial Services, Renewal Cycle</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: NEXT-GEN SECURITY BUYERS (MILLENNIAL CISO COHORT)
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Next-Gen Security Buyer Preferences</h2>
+        <div class="study-tag">Millennial CISO & Security Lead Cohort · n=318 · Ages 28–42</div>
+      </div>
+    </div>
+    <p class="study-intro">The fastest-growing segment of security decision-makers — millennial CISOs, Heads of Security, and Security Architects — were engaged via mobile-first conversational interviews. 3× higher completion rate than traditional B2B surveys. These buyers evaluate differently: peer community, product-led trials, and technical content carry outsized weight.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">73%</div><div class="lbl">Discover via Peers/Community</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">62%</div><div class="lbl">Demand Product-Led Trial</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Vendor Discovery Channels — Next-Gen Buyers</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Evaluation Criteria Resonance</div>
+        <div class="chart-wrap"><canvas id="c4_criteria"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Vendor Consideration Index (Next-Gen Buyers)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Cloudflare</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--teal);">84</div></div></div>
+          <div class="bar-item"><span class="bar-label">HUMAN</span><div class="bar-track"><div class="bar-fill" style="width:71%;background:var(--teal);">71</div></div></div>
+          <div class="bar-item"><span class="bar-label">DataDome</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--mars-blue);">67</div></div></div>
+          <div class="bar-item"><span class="bar-label">Akamai</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--mars-blue);">53</div></div></div>
+          <div class="bar-item"><span class="bar-label">Kasada</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:var(--text2);">44</div></div></div>
+          <div class="bar-item"><span class="bar-label">Imperva</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--text2);">38</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">How Next-Gen Buyers Describe HUMAN</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Best Detection</span>
+          <span class="seg-tag">Deep Expertise</span>
+          <span class="seg-tag">Enterprise-Grade</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Hard to Buy</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">No Free Trial</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Pricing Opaque</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"HUMAN has the best tech in the space but buying it feels like negotiating a mortgage. DataDome let me try it in 15 minutes. That matters."<div class="v-meta">— Security Lead, 34, Series C SaaS</div></div>
+        <div class="verbatim">"I heard about HUMAN on a Slack community, checked G2, read a Satori threat report, and was sold on the expertise. But then the sales process took 8 weeks."<div class="v-meta">— Head of Security, 31, E-Commerce</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: AGENTIC AI TRUST & GOVERNANCE
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🤖</div>
+      <div>
+        <h2>Agentic AI: The Trust & Governance Gap</h2>
+        <div class="study-tag">Enterprise Readiness Deep Dive · n=456 · 4 Buyer Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">With AI agent traffic growing 7,851% in 2025, enterprises face a new category of traffic that's neither human nor traditional bot. Decision-makers engaged in 20+ minute conversations about their agentic AI exposure, governance frameworks (or lack thereof), and unmet needs. Response depth was 2.4× our B2B benchmark — this topic provokes anxiety and urgency.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Buyer Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">83%</div><div class="lbl">Lack Agent Governance</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">67%</div><div class="lbl">Plan to Budget in 12 mo</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Agentic AI Readiness by Organization Size</div>
+        <div class="chart-wrap"><canvas id="c5_readiness"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Agentic AI Buyer Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🚨 Alarm Bells (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Already experiencing AI agent abuse (scraping, automated ATO). Urgently seeking solutions. Willing to pay premium for speed of deployment. HUMAN's primary conversion target.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">📋 Strategic Planners (27%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Building AI governance frameworks proactively. Want classification, policy engines, and analytics. Need vendor to be a thought partner, not just a tool. Most aligned with HUMAN's vision.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">🤷 Wait-and-See (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Aware of agentic AI but haven't felt the pain yet. Believe their WAF/CDN handles it. Will convert after first incident or when board asks. Need education, not a sales pitch.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🙈 Unaware (18%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Don't distinguish AI agents from bots. Think existing bot management covers them. Highest risk cohort. Respond to data ("47% of your traffic is unclassified agents") over narrative.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Unmet Needs — Importance vs. Current Vendor Satisfaction</div>
+      <div class="chart-wrap"><canvas id="c5_needs"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We blocked 200M bot requests last month and felt good about it. Then we realized 35M of those were legitimate AI shopping agents from Google and Perplexity. We were blocking revenue."<div class="v-meta">— VP Engineering, E-Commerce Platform, Alarm Bells</div></div>
+      <div class="verbatim">"I need a policy engine for AI agents like I have for human access. Allow this agent, throttle that one, block the scrapers. Nobody gives me that granularity today."<div class="v-meta">— CISO, Financial Services, Strategic Planner</div></div>
+      <div class="verbatim">"My Cloudflare bot score can't tell the difference between a legitimate AI agent doing price comparison and a scraper feeding a competitor. That distinction is worth millions to us."<div class="v-meta">— Head of Digital, Travel Company, Alarm Bells</div></div>
+      <div class="verbatim">"Honestly, I hadn't thought about AI agents as different from bots until this conversation. Now I'm realizing my entire bot policy might be wrong. This is terrifying."<div class="v-meta">— Security Director, Healthcare SaaS, Unaware → Converted</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for HUMAN</div>
+    <p class="s-desc">We'd recommend starting with the Agentic AI Trust & Governance study — it's the whitespace where HUMAN can own the narrative before competitors catch up.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Trust Layer"', 'Concept B\n"Bot Intelligence"', 'Concept C\n"Agentic Shield"', 'Concept D\n"Fraud Defense"'],
+    datasets: [
+      {label:'Comprehension', data:[81,68,57,74], backgroundColor:COLORS.blue},
+      {label:'Differentiation', data:[76,52,63,48], backgroundColor:COLORS.teal},
+      {label:'Relevance', data:[79,71,66,72], backgroundColor:COLORS.gold},
+      {label:'Evaluation Intent', data:[74,55,51,64], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely evaluate','Probably evaluate','Might evaluate','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A "Trust Layer"', data:[31,43,16,7,3], backgroundColor:COLORS.blue},
+      {label:'Concept B "Bot Intelligence"', data:[16,39,25,14,6], backgroundColor:COLORS.teal},
+      {label:'Concept D "Fraud Defense"', data:[22,42,21,11,4], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"HUMAN", x:68, y:24, size:42, color:COLORS.teal},
+  {name:"Cloudflare", x:55, y:62, size:46, color:COLORS.blue},
+  {name:"Akamai", x:32, y:65, size:38, color:COLORS.text2},
+  {name:"DataDome", x:72, y:32, size:30, color:COLORS.gold},
+  {name:"Imperva", x:30, y:52, size:34, color:COLORS.text2},
+  {name:"Kasada", x:78, y:22, size:26, color:COLORS.coral},
+  {name:"Arkose Labs", x:62, y:38, size:28, color:COLORS.violet},
+  {name:"Shape (F5)", x:28, y:70, size:32, color:COLORS.text2},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Detection Accuracy', 'Ease of Deploy', 'Innovation', 'Support Quality', 'Price Value', 'Threat Intel'],
+    datasets: [
+      {label:"HUMAN", data:[92,61,86,78,54,89], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"Cloudflare", data:[68,88,72,65,82,58], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Akamai", data:[71,52,44,72,48,62], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"HUMAN", data:[100,104,109,114,118], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Cloudflare", data:[100,102,105,106,108], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"DataDome", data:[100,106,112,116,121], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Akamai", data:[100,98,95,93,90], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:85,max:125,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: BUYING TRIGGER HEATMAP ═══
+const heatData = {
+  rows: ['Credential stuffing incident','Board/exec mandate','PCI DSS 4.0 audit','Contract renewal cycle','AI agent surge detected','Competitor breach news','New app/API launch','Fraud loss threshold hit'],
+  cols: ['CISO','VP Eng','Fraud Lead','Compliance','CTO','CFO'],
+  vals: [
+    [88,82,91,42,68,75],
+    [78,35,28,52,65,82],
+    [45,22,38,94,28,72],
+    [72,58,65,48,55,68],
+    [82,88,52,35,92,38],
+    [75,42,55,48,62,58],
+    [38,92,28,22,85,32],
+    [55,35,88,42,38,92],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Credential\nStuffing','Agentic AI\nGovernance','PCI DSS 4.0\nCompliance','Contract\nRenewal','Board\nMandate','New App\nLaunch','Fraud Loss\nSpike','Competitor\nBreach'],
+    datasets: [{
+      data: [84,76,71,68,62,55,48,41],
+      backgroundColor: [COLORS.red, COLORS.teal, COLORS.violet, COLORS.blue, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: NEXT-GEN BUYERS ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Peer/Slack Community','G2/Review Sites','Vendor Content','Conference/Event','Analyst Report','Social Media','Direct Outreach'],
+    datasets: [{
+      data: [31,22,17,12,9,6,3],
+      backgroundColor: [COLORS.deep, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.coral, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_criteria'), {
+  type: 'bar',
+  data: {
+    labels: ['Detection\nAccuracy','Ease of\nIntegration','Time to\nValue','Transparent\nPricing','Free Trial\nAvailable','Threat\nResearch','Brand\nReputation'],
+    datasets: [
+      {label:'Importance Score', data:[94,88,82,79,76,68,52], backgroundColor:COLORS.teal},
+      {label:'HUMAN Perceived Fit', data:[91,54,48,32,18,85,72], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: AGENTIC AI ═══
+new Chart(document.getElementById('c5_readiness'), {
+  type: 'bar',
+  data: {
+    labels: ['Enterprise\n(5000+)', 'Mid-Market\n(500–4999)', 'Growth\n(100–499)', 'SMB\n(<100)'],
+    datasets: [
+      {label:'Have Agent Policy', data:[28,14,7,3], backgroundColor:COLORS.teal},
+      {label:'Evaluating Solutions', data:[34,27,18,8], backgroundColor:COLORS.blue},
+      {label:'Aware but No Action', data:[26,38,42,35], backgroundColor:COLORS.gold},
+      {label:'Unaware', data:[12,21,33,54], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{stacked:true,beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{stacked:true,ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c5_needs'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'AI agent classification', data:[{x:93,y:18}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Granular agent policy engine', data:[{x:87,y:22}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Agent traffic analytics', data:[{x:84,y:31}], backgroundColor:COLORS.teal, pointRadius:12},
+      {label:'Legitimate agent allow-listing', data:[{x:81,y:26}], backgroundColor:COLORS.violet, pointRadius:11},
+      {label:'Real-time agent intent scoring', data:[{x:78,y:15}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Agent abuse forensics', data:[{x:72,y:28}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'Agent compliance reporting', data:[{x:66,y:34}], backgroundColor:'#8B9DAF', pointRadius:9},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Buyers →',font:{weight:'600'}},min:55,max:100},
+      y:{title:{display:true,text:'Current Satisfaction →',font:{weight:'600'}},min:5,max:45}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Satisfaction ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
